@@ -1,0 +1,25 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local datasets & vector stores (BrowseComp-Plus canary compliance: never commit plain-text benchmark data)
+data/raw/
+data/processed/
+chroma_db/
+artifacts/scratchpads/
+artifacts/memory_db/
+
+# Large logs / temporary artifacts
+*.log
+*.egg-info/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Context Engineering Research Agent — 5 层上下文工程把深度研究 Token 砍掉 81%</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F4F6;
+    --ink: #0F172A;
+    --muted: #475569;
+    --line: #E2E8F0;
+    --accent: #0F766E;
+    --accent-soft: #CCFBF1;
+    --green: #15803D;
+    --blue: #2563EB;
+    --red: #DC2626;
+    --amber: #D97706;
+    --slate: #64748B;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--surface-alt);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 246, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; gap: 16px;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #115E59; transform: translateY(-1px); }
+  .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
+  .btn-secondary:hover { border-color: var(--ink); background: #F8FAFC; }
+  .btn-ghost { background: transparent; color: var(--accent); border-color: #99F6E4; }
+  .btn-ghost:hover { background: var(--accent-soft); }
+
+  /* Hero */
+  .hero { padding: 56px 0 36px; }
+  .eyebrow {
+    display: inline-block; padding: 5px 12px; border-radius: 999px;
+    background: #E6FFFA; color: var(--accent); border: 1px solid #99F6E4;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+  }
+  h1 {
+    font-size: clamp(28px, 4.2vw, 44px);
+    line-height: 1.18; letter-spacing: -0.02em;
+    margin: 16px 0 14px; max-width: 860px;
+  }
+  .hero-sub { font-size: 17px; color: var(--muted); max-width: 760px; margin: 0; }
+  .scope-pill {
+    margin-top: 14px; font-size: 13px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 14px;
+  }
+
+  /* 4 Headline Cards */
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px; margin: 28px 0 44px;
+  }
+  @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
+  .metric-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .metric-num { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.1; }
+  .metric-label { font-size: 14px; font-weight: 700; margin-top: 8px; }
+  .metric-desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* Section Titles */
+  .section { padding: 34px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .sec-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .sec-sub { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* SVG Architecture Card */
+  .arch-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px; overflow-x: auto;
+  }
+  .arch-card svg { width: 100%; min-width: 780px; height: auto; display: block; }
+
+  /* Interactive 60s Simulator */
+  .demo-shell {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .demo-controls {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--surface-alt); color: var(--muted); border: 1px solid transparent;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .pill:hover { color: var(--ink); border-color: #CBD5E1; }
+  .pill.active { background: var(--ink); color: #fff; }
+  .play-btn {
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
+    background: #F0FDFA; color: var(--accent); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .play-btn:hover { background: var(--accent); color: #fff; }
+
+  .demo-takeaway {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #F0FDFA;
+    border: 1px solid #99F6E4;
+    color: #115E59;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .demo-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; margin-top: 16px; align-items: start; }
+  @media (max-width: 860px) { .demo-body { grid-template-columns: 1fr; } }
+
+  .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .turn-badge {
+    min-width: 90px; text-align: center; font-weight: 700; font-size: 13px;
+    padding: 4px 10px; border-radius: 6px; background: var(--surface-alt);
+  }
+
+  .bar-stack-box { background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .bar-row { margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .bar-track {
+    height: 22px; background: #E2E8F0; border-radius: 6px; overflow: hidden;
+    display: flex;
+  }
+  .seg { height: 100%; transition: width 0.25s ease; }
+  .seg-tout { background: #EF4444; }
+  .seg-tdef { background: #F59E0B; }
+  .seg-sys { background: #3B82F6; }
+  .seg-other { background: #10B981; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .stats-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-tile { background: #F8FAFC; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .stat-k { font-size: 12px; color: var(--muted); }
+  .stat-v { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Charts Strip */
+  .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px; cursor: zoom-in; transition: transform 0.15s ease;
+  }
+  .chart-card:hover { transform: translateY(-2px); border-color: #94A3B8; }
+  .chart-card img { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .chart-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  /* Lightbox */
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.85); align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal img { max-width: 95vw; max-height: 90vh; border-radius: 10px; background: #fff; padding: 8px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 120;
+    background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px;
+    font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none;
+  }
+  .toast.show { display: block; }
+
+  /* Footer */
+  .footer {
+    margin-top: 24px; padding: 36px 0 48px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-meta { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>Context Engineering Research Agent</div>
+    <nav class="nav-links">
+      <a href="#arch">5 层架构</a>
+      <a href="#demo">60 秒交互 Demo</a>
+      <a href="#charts">实验图谱</a>
+      <a href="#" data-link="notion">Notion 深度复盘 ↗</a>
+      <a href="#" data-link="github">GitHub 源码 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. HERO -->
+  <section class="hero">
+    <span class="eyebrow">DEEP RESEARCH AGENT · CONTEXT ENGINEERING HARNESS</span>
+    <h1>不换贵模型，靠 5 层上下文工程把深度研究 Agent Token 砍掉 81%</h1>
+    <p class="hero-sub">
+      针对无状态多轮重发膨胀、纯向量幻觉、工具 Schema 冗余与跨会话规则污染，构建可插拔 5 层架构（Harness）；在公开 <code>Tevatron/browsecomp-plus</code> 切片上完成 172 次端到端实测与 16 组零 LLM 检索消融。
+    </p>
+    <div class="scope-pill">
+      <span>🧪 172 次实测运行（<code>gemini-3.5-flash-lite</code> + <code>gemini-3.6-flash</code>）</span>
+      <span>⚖️ 独立第三方裁判：<code>gemini-3.1-flash-lite</code></span>
+      <span>🛡️ 全程遵守 Canary 防泄露规范</span>
+    </div>
+    <div class="btn-row">
+      <a href="#" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘（3–5 分钟）↗</a>
+      <a href="#" class="btn btn-secondary" data-link="github">查看 GitHub 源码与原始数据 ↗</a>
+      <a href="#demo" class="btn btn-ghost">体验下方 60 秒交互 Demo ↓</a>
+    </div>
+  </section>
+
+  <!-- 2. FOUR HEADLINE METRIC CARDS -->
+  <section class="metrics-grid" aria-label="核心量化指标">
+    <div class="metric-card">
+      <div class="metric-num">-81.1%</div>
+      <div class="metric-label">上下文塑形与剪枝</div>
+      <div class="metric-desc">只送高信号片段并折叠旧检索后，均耗从 183.1K 压至 34.7K，规则准确率 86.7%（裁判 93.3%）零掉点，耗时降 24.1%。</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">7.3×</div>
+      <div class="metric-label">小模型反超成本优势</div>
+      <div class="metric-desc">在高难双题对照上，调优版轻量模型（34.1K）追平强模型 <code>gemini-3.6-flash</code> 裸跑（249.2K）的 100% 裁判精度。</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">0% vs 20%</div>
+      <div class="metric-label">双路混合检索防幻觉</div>
+      <div class="metric-desc">同架构锁死纯语义检索准确率跌至 46.7%、幻觉飙到 20%；保留关键词与向量等权融合立刻回到 86.7% 零幻觉。</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">100% / -37.7%</div>
+      <div class="metric-label">抗干扰稳定度 &amp; 跨会话记忆</div>
+      <div class="metric-desc">防失真调优版在矛盾噪声压力集 5/5 全过；写入前做新旧冲突裁决，二轮任务再省 37.7% Token（重复检索少 63.8%）。</div>
+    </div>
+  </section>
+
+  <!-- 3. 1-GLANCE ARCHITECTURE SVG -->
+  <section class="section" id="arch">
+    <div class="sec-head">
+      <h2 class="sec-title">5 层可插拔 Harness 架构（Agent = Model + Harness）</h2>
+      <p class="sec-sub">每次只动一层单因素开关，所有环节均可独立消融与归因</p>
+    </div>
+    <div class="arch-card">
+      <svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+          </marker>
+        </defs>
+        <!-- Outer Harness Box -->
+        <rect x="10" y="12" width="1020" height="175" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="26" y="34" font-size="12" font-weight="700" fill="#475569">HARNESS 生命周期流水线（会话开始 → 模型调用前剪枝压缩 → LLM 推理循环 → 工具返回后塑形去重 → 会话结束归档）</text>
+
+        <!-- Layer 1 -->
+        <rect x="26" y="52" width="175" height="114" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+        <text x="38" y="76" font-size="12" font-weight="700" fill="#1D4ED8">Layer 1 · 双路混合检索</text>
+        <text x="38" y="96" font-size="11.5" fill="#1E293B">语义向量 + 关键词 BM25</text>
+        <text x="38" y="114" font-size="11.5" fill="#1E293B">1:1 排名倒数融合 (k=60)</text>
+        <text x="38" y="148" font-size="11" font-weight="700" fill="#1D4ED8">0% 幻觉 vs 纯向量 20%</text>
+
+        <line x1="201" y1="109" x2="225" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Layer 2 -->
+        <rect x="228" y="52" width="175" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="240" y="76" font-size="12" font-weight="700" fill="#B45309">Layer 2 · 工具按需注册</text>
+        <text x="240" y="96" font-size="11.5" fill="#1E293B">20 工具目录向量检索</text>
+        <text x="240" y="114" font-size="11.5" fill="#1E293B">按子任务绑入 Top-4</text>
+        <text x="240" y="148" font-size="11" font-weight="700" fill="#B45309">Schema 占比 7.2% → 2.8%</text>
+
+        <line x1="403" y1="109" x2="427" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Layer 3 -->
+        <rect x="430" y="52" width="185" height="114" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
+        <text x="442" y="76" font-size="12" font-weight="700" fill="#0F766E">Layer 3 · 塑形与剪枝</text>
+        <text x="442" y="96" font-size="11.5" fill="#1E293B">高信号片段聚焦 (2400 字)</text>
+        <text x="442" y="114" font-size="11.5" fill="#1E293B">文档去重 + 超 4 轮折叠</text>
+        <text x="442" y="148" font-size="11" font-weight="700" fill="#0F766E">单题均耗直降 -81.1%</text>
+
+        <line x1="615" y1="109" x2="639" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Layer 4 -->
+        <rect x="642" y="52" width="185" height="114" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+        <text x="654" y="76" font-size="12" font-weight="700" fill="#15803D">Layer 4 · 防护压缩归档</text>
+        <text x="654" y="96" font-size="11.5" fill="#1E293B">剥离透传噪声 + 边界保 4</text>
+        <text x="654" y="114" font-size="11.5" fill="#1E293B">移出原文自动存外置指针</text>
+        <text x="654" y="148" font-size="11" font-weight="700" fill="#15803D">冲突噪声压力集 100% (5/5)</text>
+
+        <line x1="827" y1="109" x2="851" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+        <!-- Layer 5 -->
+        <rect x="854" y="52" width="160" height="114" rx="10" fill="#FAF5FF" stroke="#7E22CE" stroke-width="1.5"/>
+        <text x="866" y="76" font-size="12" font-weight="700" fill="#6B21A8">Layer 5 · 跨会话记忆</text>
+        <text x="866" y="96" font-size="11.5" fill="#1E293B">4 维重排读取旧经验</text>
+        <text x="866" y="114" font-size="11.5" fill="#1E293B">写入前新旧冲突覆写裁决</text>
+        <text x="866" y="148" font-size="11" font-weight="700" fill="#6B21A8">二轮省 37.7% / 淘汰旧规</text>
+
+        <!-- Bottom Telemetry Bar -->
+        <rect x="10" y="198" width="1020" height="42" rx="10" fill="#0F172A"/>
+        <text x="30" y="224" font-size="12.5" font-weight="600" fill="#F8FAFC">
+          全链路可观测与验真：TokensTracker (6+2 类明细 + API 账本)  ·  三维评测 (规则匹配 + 独立裁判 gemini-3.1-flash-lite + 16 项零 API 单测)
+        </text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 60S DEMO -->
+  <section class="section" id="demo">
+    <div class="sec-head">
+      <h2 class="sec-title">60 秒交互演示：同一道难题（<code>qid=770</code>）下的上下文滚雪球对比</h2>
+      <p class="sec-sub">真实运行日志回放（已脱敏）：拖动滑块或点击自动播放，看每一轮上下文如何膨胀或被锁住</p>
+    </div>
+    <div class="demo-shell">
+      <div class="demo-controls">
+        <div class="pill-group" id="runPills"></div>
+        <button class="play-btn" id="playBtn">▶ 自动播放逐轮对比</button>
+      </div>
+      <div class="demo-takeaway" id="demoTakeaway"></div>
+      <div class="demo-body">
+        <div>
+          <div class="slider-row">
+            <span class="turn-badge" id="turnBadge">Turn 1 / 6</span>
+            <input type="range" id="turnSlider" min="1" max="6" value="1" />
+          </div>
+          <div class="bar-stack-box">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>当前选定方案 — 本轮上下文窗口构成（估算 Tokens）</span>
+                <span id="curWinTotal">0 tok</span>
+              </div>
+              <div class="bar-track" id="curBar">
+                <div class="seg seg-tout" id="curTout" style="width:0%"></div>
+                <div class="seg seg-tdef" id="curTdef" style="width:0%"></div>
+                <div class="seg seg-sys" id="curSys" style="width:0%"></div>
+                <div class="seg seg-other" id="curOther" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>对照基准：E0 裸跑 (Flash-Lite) 同轮窗口水位</span>
+                <span id="baseWinTotal">0 tok</span>
+              </div>
+              <div class="bar-track">
+                <div class="seg seg-tout" id="baseTout" style="width:0%; opacity:0.55"></div>
+                <div class="seg seg-tdef" id="baseTdef" style="width:0%; opacity:0.55"></div>
+                <div class="seg seg-sys" id="baseSys" style="width:0%; opacity:0.55"></div>
+                <div class="seg seg-other" id="baseOther" style="width:0%; opacity:0.55"></div>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="dot" style="background:#EF4444"></i>Tool Output（旧文档重发元凶）</span>
+              <span><i class="dot" style="background:#F59E0B"></i>Tool Definitions</span>
+              <span><i class="dot" style="background:#3B82F6"></i>System + User</span>
+              <span><i class="dot" style="background:#10B981"></i>Tool Input + Other</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-panel">
+          <div class="stat-tile">
+            <div class="stat-k">截至本轮累计 API Token</div>
+            <div class="stat-v" id="statCumApi">0</div>
+            <div class="stat-sub" id="statFullTotal">全题总耗：0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Tool Output 占比</div>
+            <div class="stat-v" id="statToutPct">0%</div>
+            <div class="stat-sub" id="statVsE0">相对 E0 (150k)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">Out-of-Context / 压缩次数</div>
+            <div class="stat-v" id="statOoc">0 / 0</div>
+            <div class="stat-sub">独立辅助调用真实计费</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-k">重复检索 / 端到端耗时</div>
+            <div class="stat-v" id="statDups">0 / 0s</div>
+            <div class="stat-sub"><a href="results/context_viewer_qid770.html" style="color:var(--accent); font-weight:700;">打开完整 HTML 审计器 →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VISUAL PROOF GALLERY -->
+  <section class="section" id="charts">
+    <div class="sec-head">
+      <h2 class="sec-title">核心实验图谱（点击图片放大）</h2>
+      <p class="sec-sub">更多分组图表见仓库 <code>results/charts/</code></p>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card" onclick="openLightbox('results/charts/ablation_ladder_accuracy_vs_tokens.png')">
+        <img src="results/charts/ablation_ladder_accuracy_vs_tokens.png" alt="Ablation Ladder Token vs Accuracy" />
+        <div class="chart-cap"><strong>图 1 · E0 → E4_tuned 消融阶梯</strong>：<code>E3</code> 砍掉 81.1% Token 且准确率零掉点；<code>E4_tuned</code> 修复 <code>E4_full</code> 过早压缩失真并保持 Group B 100% 抗噪。</div>
+      </div>
+      <div class="chart-card" onclick="openLightbox('results/charts/cross_model_pareto_flash_vs_flash_lite.png')">
+        <img src="results/charts/cross_model_pareto_flash_vs_flash_lite.png" alt="Cross-Model Pareto Frontier" />
+        <div class="chart-cap"><strong>图 2 · 跨模型帕累托对照</strong>：同一组难题下，轻量模型配 <code>E4_tuned</code> 以 34.1K Token 追平 <code>gemini-3.6-flash</code> 裸跑（249.2K）的 100% 裁判精度（省 7.3×）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER CTA -->
+  <footer class="footer">
+    <div class="footer-meta">
+      <strong>Context Engineering Research Agent</strong> · MIT License · 基于 MIT <code>Tevatron/browsecomp-plus</code> 切片实测<br/>
+      本地零 API 复现全部 16 项单测与 8 张图表 · 严守 Canary 防明文泄露规范
+    </div>
+    <div class="btn-row" style="margin-top:0">
+      <a href="#" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘 ↗</a>
+      <a href="#" class="btn btn-secondary" data-link="github">GitHub 源码与数据 ↗</a>
+      <a href="results/context_viewer_qid770.html" class="btn btn-ghost">完整轨迹审计器 →</a>
+    </div>
+  </footer>
+</main>
+
+<div class="modal" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Enlarged chart" />
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// 发布后只需把下面两个占位链接替换成你的 Notion 公开页面链接与 GitHub 仓库链接
+const PORTFOLIO_LINKS = {
+  notion: "YOUR_NOTION_PUBLIC_URL",
+  github: "https://github.com/a747336684/context-engineering-research-agent"
+};
+
+const DEMO_RUNS = [
+  {"id": "E0_baseline__gemini-3.5-flash-lite", "label": "E0 裸跑基线 (Flash-Lite)", "api_total": 149990, "tool_out_pct": 91.28, "ooc": 926, "compactions": 0, "dups": 8, "latency": 28.0, "iters": [{"t": 1, "sys": 205, "tdef": 1717, "tout": 0, "other": 0, "api": 2053}, {"t": 2, "sys": 205, "tdef": 1717, "tout": 10502, "other": 64, "api": 12790}, {"t": 3, "sys": 205, "tdef": 1717, "tout": 18907, "other": 146, "api": 21546}, {"t": 4, "sys": 205, "tdef": 1717, "tout": 26024, "other": 217, "api": 28923}, {"t": 5, "sys": 205, "tdef": 1717, "tout": 34429, "other": 289, "api": 37593}, {"t": 6, "sys": 205, "tdef": 1717, "tout": 42332, "other": 376, "api": 46159}]},
+  {"id": "E3_shaping_pruning__gemini-3.5-flash-lite", "label": "E3 塑形+剪枝 (Flash-Lite)", "api_total": 22108, "tool_out_pct": 73.61, "ooc": 831, "compactions": 0, "dups": 2, "latency": 23.5, "iters": [{"t": 1, "sys": 335, "tdef": 283, "tout": 0, "other": 0, "api": 706}, {"t": 2, "sys": 335, "tdef": 667, "tout": 225, "other": 35, "api": 1418}, {"t": 3, "sys": 335, "tdef": 667, "tout": 3102, "other": 108, "api": 4488}, {"t": 4, "sys": 335, "tdef": 667, "tout": 5516, "other": 180, "api": 7083}, {"t": 5, "sys": 335, "tdef": 667, "tout": 5563, "other": 215, "api": 7582}]},
+  {"id": "E4_full__gemini-3.5-flash-lite", "label": "E4_full 调优前 (Flash-Lite)", "api_total": 48898, "tool_out_pct": 62.8, "ooc": 4585, "compactions": 1, "dups": 14, "latency": 50.8, "iters": [{"t": 1, "sys": 367, "tdef": 562, "tout": 0, "other": 0, "api": 1029}, {"t": 2, "sys": 367, "tdef": 987, "tout": 223, "other": 44, "api": 1794}, {"t": 3, "sys": 367, "tdef": 987, "tout": 2978, "other": 129, "api": 4829}, {"t": 4, "sys": 367, "tdef": 987, "tout": 4728, "other": 214, "api": 6703}, {"t": 5, "sys": 367, "tdef": 987, "tout": 4748, "other": 239, "api": 6773}, {"t": 6, "sys": 367, "tdef": 987, "tout": 2808, "other": 269, "api": 4846}, {"t": 7, "sys": 367, "tdef": 987, "tout": 3519, "other": 359, "api": 5797}, {"t": 8, "sys": 704, "tdef": 987, "tout": 1547, "other": 140, "api": 3706}, {"t": 9, "sys": 704, "tdef": 987, "tout": 2088, "other": 221, "api": 4399}, {"t": 10, "sys": 732, "tdef": 1, "tout": 2729, "other": 247, "api": 4437}]},
+  {"id": "E4_tuned__gemini-3.5-flash-lite", "label": "E4_tuned 调优后 (Flash-Lite)", "api_total": 33905, "tool_out_pct": 77.82, "ooc": 3073, "compactions": 1, "dups": 3, "latency": 33.5, "iters": [{"t": 1, "sys": 335, "tdef": 283, "tout": 0, "other": 0, "api": 719}, {"t": 2, "sys": 335, "tdef": 601, "tout": 181, "other": 45, "api": 1328}, {"t": 3, "sys": 335, "tdef": 601, "tout": 2750, "other": 111, "api": 4147}, {"t": 4, "sys": 335, "tdef": 601, "tout": 5410, "other": 190, "api": 7032}, {"t": 5, "sys": 335, "tdef": 601, "tout": 7192, "other": 224, "api": 9036}, {"t": 6, "sys": 566, "tdef": 601, "tout": 6450, "other": 168, "api": 8570}]},
+  {"id": "E0_baseline__gemini-3.6-flash", "label": "E0 强模型裸跑 (3.6-Flash)", "api_total": 324542, "tool_out_pct": 95.93, "ooc": 1137, "compactions": 0, "dups": 22, "latency": 671.5, "iters": [{"t": 1, "sys": 205, "tdef": 1717, "tout": 0, "other": 0, "api": 2225}, {"t": 2, "sys": 205, "tdef": 1717, "tout": 16792, "other": 88, "api": 19897}, {"t": 3, "sys": 205, "tdef": 1717, "tout": 34221, "other": 199, "api": 37632}, {"t": 4, "sys": 205, "tdef": 1717, "tout": 60003, "other": 262, "api": 63984}, {"t": 5, "sys": 205, "tdef": 1717, "tout": 83670, "other": 279, "api": 88179}, {"t": 6, "sys": 205, "tdef": 1717, "tout": 105273, "other": 357, "api": 111488}]}
+];
+
+let activeIdx = 3; // Default highlight: E4_tuned
+let timerId = null;
+const baseRun = DEMO_RUNS[0];
+const pillsEl = document.getElementById("runPills");
+const slider = document.getElementById("turnSlider");
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+document.querySelectorAll("[data-link]").forEach(el => {
+  const kind = el.getAttribute("data-link");
+  const url = PORTFOLIO_LINKS[kind];
+  if (url && !url.startsWith("YOUR_")) {
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener";
+  } else {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetDoc = kind === "notion" ? "docs/notion_deep_dive.md" : "README.md";
+      showToast(`请先在 index.html 顶部 PORTFOLIO_LINKS 填入你的 ${kind.toUpperCase()} 链接（对应本地文件：${targetDoc}）`);
+    });
+  }
+});
+
+function renderPills() {
+  pillsEl.innerHTML = "";
+  DEMO_RUNS.forEach((r, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "pill" + (idx === activeIdx ? " active" : "");
+    btn.textContent = r.label;
+    btn.onclick = () => selectRun(idx);
+    pillsEl.appendChild(btn);
+  });
+}
+
+function selectRun(idx) {
+  stopAuto();
+  activeIdx = idx;
+  const run = DEMO_RUNS[activeIdx];
+  slider.max = run.iters.length;
+  slider.value = run.iters.length;
+  renderPills();
+  renderTurn();
+}
+
+function setBar(prefix, iterObj, scaleMax) {
+  const sum = iterObj.tout + iterObj.tdef + iterObj.sys + iterObj.other;
+  const pct = (v) => ((v / scaleMax) * 100).toFixed(2) + "%";
+  document.getElementById(prefix + "Tout").style.width = pct(iterObj.tout);
+  document.getElementById(prefix + "Tdef").style.width = pct(iterObj.tdef);
+  document.getElementById(prefix + "Sys").style.width = pct(iterObj.sys);
+  document.getElementById(prefix + "Other").style.width = pct(iterObj.other);
+  document.getElementById(prefix + "WinTotal").textContent = sum.toLocaleString() + " tok";
+}
+
+const RUN_TAKEAWAYS = {
+  "E0_baseline__gemini-3.5-flash-lite": "裸跑基线：每轮全量重发历史检索原文，tool_output 滚雪球膨胀至窗口的 91.3%（总耗 150.0k tok）。",
+  "E3_shaping_pruning__gemini-3.5-flash-lite": "塑形 + 剪枝：只留 2,400 字高信号片段并去重，第 5 轮直接命中答案，总耗仅 22.1k tok。",
+  "E4_full__gemini-3.5-flash-lite": "调优前踩坑：误把透传 raw_parts 算进上下文长度触发提前压缩，多耗至满 10 轮且重复检索 14 次。",
+  "E4_tuned__gemini-3.5-flash-lite": "调优最终版：剥离透传干扰后仅在 Turn 6 精准压缩 1 次，33.9k tok 稳定一次过题。",
+  "E0_baseline__gemini-3.6-flash": "强模型裸跑对照：不靠上下文工程只换贵模型，单题仍会重发膨胀到 324.5k tok、耗时 671.5 秒。"
+};
+
+function renderTurn() {
+  const run = DEMO_RUNS[activeIdx];
+  const turn = parseInt(slider.value, 10);
+  const iter = run.iters[turn - 1];
+  const baseIter = baseRun.iters[Math.min(turn - 1, baseRun.iters.length - 1)];
+
+  const maxTurnSum = (r) => Math.max(...r.iters.map((it) => it.tout + it.tdef + it.sys + it.other));
+  const scaleMax = Math.max(maxTurnSum(run), maxTurnSum(baseRun), 1) * 1.05;
+
+  document.getElementById("demoTakeaway").textContent = RUN_TAKEAWAYS[run.id] || "";
+  document.getElementById("turnBadge").textContent = `Turn ${turn} / ${run.iters.length}`;
+  setBar("cur", iter, scaleMax);
+  setBar("base", baseIter, scaleMax);
+
+  let cumApi = 0;
+  for (let i = 0; i < turn; i++) cumApi += run.iters[i].api;
+
+  document.getElementById("statCumApi").textContent = cumApi.toLocaleString();
+  document.getElementById("statFullTotal").textContent = `全题总耗：${run.api_total.toLocaleString()} tok`;
+  document.getElementById("statToutPct").textContent = `${run.tool_out_pct}%`;
+
+  const vsE0El = document.getElementById("statVsE0");
+  if (activeIdx === 0) {
+    vsE0El.textContent = "基线对照组 (1.0×)";
+  } else if (activeIdx === 4) {
+    const mult = (run.api_total / baseRun.api_total).toFixed(2);
+    vsE0El.textContent = `强模型裸跑对照 (${mult}× E0 消耗)`;
+  } else {
+    const ratio = baseRun.api_total / run.api_total;
+    const savedPct = (100 - (run.api_total / baseRun.api_total) * 100).toFixed(1);
+    vsE0El.textContent = `较 E0 省 ${savedPct}% (${ratio.toFixed(1)}×)`;
+  }
+
+  document.getElementById("statOoc").textContent = `${run.ooc.toLocaleString()} / ${run.compactions}次`;
+  document.getElementById("statDups").textContent = `${run.dups}次 / ${run.latency}s`;
+}
+
+function stopAuto() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+    document.getElementById("playBtn").textContent = "▶ 自动播放逐轮对比";
+  }
+}
+
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (timerId !== null) { stopAuto(); return; }
+  const run = DEMO_RUNS[activeIdx];
+  slider.value = 1;
+  renderTurn();
+  document.getElementById("playBtn").textContent = "⏸ 暂停播放";
+  timerId = setInterval(() => {
+    const v = parseInt(slider.value, 10);
+    if (v >= run.iters.length) { stopAuto(); return; }
+    slider.value = v + 1;
+    renderTurn();
+  }, 900);
+});
+
+slider.addEventListener("input", () => { stopAuto(); renderTurn(); });
+
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+renderPills();
+selectRun(3);
+</script>
+</body>
+</html>
