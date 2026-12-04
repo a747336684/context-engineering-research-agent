@@ -1,0 +1,1258 @@
+{
+  "summary_table": [
+    {
+      "experiment_id": "E0_baseline",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8667,
+      "judge_accuracy": 0.9333,
+      "mean_faithfulness": 0.9333,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.8917,
+      "mean_gold_recall": 0.9056,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 100,
+      "mean_api_tokens": 183080.4,
+      "mean_est_tokens": 176022.1,
+      "mean_tool_output_pct": 91.33,
+      "mean_tool_def_pct": 7.19,
+      "mean_out_of_context_tokens": 737.6,
+      "mean_latency_sec": 48.74,
+      "mean_context_categories": {
+        "system_messages": 481.3,
+        "tool_definition": 8699.5,
+        "user_messages": 583.9,
+        "tool_input": 920.3,
+        "tool_output": 164599.5,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E0_baseline",
+      "model_name": "gemini-3.6-flash",
+      "num_runs": 2,
+      "accuracy": 0.5,
+      "judge_accuracy": 1.0,
+      "mean_faithfulness": 1.0,
+      "group_b_stress_accuracy": null,
+      "mean_f1": 0.6875,
+      "mean_gold_recall": 1.0,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 28,
+      "mean_api_tokens": 249218.0,
+      "mean_est_tokens": 237667.5,
+      "mean_tool_output_pct": 95.36,
+      "mean_tool_def_pct": 3.79,
+      "mean_out_of_context_tokens": 1216.5,
+      "mean_latency_sec": 591.26,
+      "mean_context_categories": {
+        "system_messages": 475.0,
+        "tool_definition": 8585.0,
+        "user_messages": 602.0,
+        "tool_input": 870.5,
+        "tool_output": 225918.5,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E1_retrieval_decomp",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8667,
+      "judge_accuracy": 0.9333,
+      "mean_faithfulness": 0.9333,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.8686,
+      "mean_gold_recall": 0.9,
+      "mean_citation_precision": 0.9333,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 92,
+      "mean_api_tokens": 192497.5,
+      "mean_est_tokens": 184689.9,
+      "mean_tool_output_pct": 91.75,
+      "mean_tool_def_pct": 6.59,
+      "mean_out_of_context_tokens": 783.6,
+      "mean_latency_sec": 53.06,
+      "mean_context_categories": {
+        "system_messages": 884.8,
+        "tool_definition": 9042.9,
+        "user_messages": 652.3,
+        "tool_input": 971.5,
+        "tool_output": 172354.9,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E2_tool_registry",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8667,
+      "judge_accuracy": 0.8667,
+      "mean_faithfulness": 0.8467,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.8014,
+      "mean_gold_recall": 0.7278,
+      "mean_citation_precision": 0.9333,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 104,
+      "mean_api_tokens": 185088.0,
+      "mean_est_tokens": 175744.2,
+      "mean_tool_output_pct": 94.2,
+      "mean_tool_def_pct": 2.83,
+      "mean_out_of_context_tokens": 692.6,
+      "mean_latency_sec": 64.06,
+      "mean_context_categories": {
+        "system_messages": 1275.0,
+        "tool_definition": 2641.8,
+        "user_messages": 687.8,
+        "tool_input": 1282.7,
+        "tool_output": 169062.2,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 102.1
+      }
+    },
+    {
+      "experiment_id": "E3_dense_only",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.4667,
+      "judge_accuracy": 0.5333,
+      "mean_faithfulness": 0.5333,
+      "group_b_stress_accuracy": 0.4,
+      "mean_f1": 0.5297,
+      "mean_gold_recall": 0.7,
+      "mean_citation_precision": 0.9333,
+      "hallucination_rate": 0.2,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 207,
+      "mean_api_tokens": 33010.5,
+      "mean_est_tokens": 29950.4,
+      "mean_tool_output_pct": 83.53,
+      "mean_tool_def_pct": 5.57,
+      "mean_out_of_context_tokens": 658.7,
+      "mean_latency_sec": 38.76,
+      "mean_context_categories": {
+        "system_messages": 1661.7,
+        "tool_definition": 1578.9,
+        "user_messages": 820.9,
+        "tool_input": 656.5,
+        "tool_output": 24562.3,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 11.3
+      }
+    },
+    {
+      "experiment_id": "E3_shaping_pruning",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8667,
+      "judge_accuracy": 0.9333,
+      "mean_faithfulness": 0.9333,
+      "group_b_stress_accuracy": 0.8,
+      "mean_f1": 0.8687,
+      "mean_gold_recall": 0.9389,
+      "mean_citation_precision": 0.8667,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 140,
+      "mean_api_tokens": 34669.8,
+      "mean_est_tokens": 31364.1,
+      "mean_tool_output_pct": 76.62,
+      "mean_tool_def_pct": 11.27,
+      "mean_out_of_context_tokens": 679.6,
+      "mean_latency_sec": 36.98,
+      "mean_context_categories": {
+        "system_messages": 1425.0,
+        "tool_definition": 3132.9,
+        "user_messages": 806.2,
+        "tool_input": 1453.6,
+        "tool_output": 23866.8,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E3_sparse_only",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.7333,
+      "judge_accuracy": 0.8,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.7063,
+      "mean_gold_recall": 0.8556,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 170,
+      "mean_api_tokens": 31757.4,
+      "mean_est_tokens": 28824.3,
+      "mean_tool_output_pct": 84.27,
+      "mean_tool_def_pct": 5.16,
+      "mean_out_of_context_tokens": 643.6,
+      "mean_latency_sec": 35.35,
+      "mean_context_categories": {
+        "system_messages": 1516.5,
+        "tool_definition": 1242.3,
+        "user_messages": 787.5,
+        "tool_input": 501.7,
+        "tool_output": 24132.7,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E4_full",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.7333,
+      "judge_accuracy": 0.7333,
+      "mean_faithfulness": 0.7333,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.76,
+      "mean_gold_recall": 0.9556,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 173,
+      "mean_api_tokens": 40395.9,
+      "mean_est_tokens": 37067.1,
+      "mean_tool_output_pct": 64.41,
+      "mean_tool_def_pct": 19.81,
+      "mean_out_of_context_tokens": 3681.5,
+      "mean_latency_sec": 49.23,
+      "mean_context_categories": {
+        "system_messages": 2056.0,
+        "tool_definition": 6342.1,
+        "user_messages": 1831.7,
+        "tool_input": 1247.8,
+        "tool_output": 21644.9,
+        "scratchpad_context": 263.1,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E4_tuned",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8,
+      "judge_accuracy": null,
+      "mean_faithfulness": null,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.8364,
+      "mean_gold_recall": 0.8944,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 156,
+      "mean_api_tokens": 36487.4,
+      "mean_est_tokens": 32942.2,
+      "mean_tool_output_pct": 75.6,
+      "mean_tool_def_pct": 11.04,
+      "mean_out_of_context_tokens": 1218.3,
+      "mean_latency_sec": 41.16,
+      "mean_context_categories": {
+        "system_messages": 1530.0,
+        "tool_definition": 3244.0,
+        "user_messages": 996.2,
+        "tool_input": 1576.2,
+        "tool_output": 24377.5,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E4a_compaction",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.8,
+      "judge_accuracy": 0.8667,
+      "mean_faithfulness": 0.8667,
+      "group_b_stress_accuracy": 1.0,
+      "mean_f1": 0.8155,
+      "mean_gold_recall": 0.8889,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 125,
+      "mean_api_tokens": 33493.9,
+      "mean_est_tokens": 30640.6,
+      "mean_tool_output_pct": 71.77,
+      "mean_tool_def_pct": 13.3,
+      "mean_out_of_context_tokens": 3296.8,
+      "mean_latency_sec": 42.1,
+      "mean_context_categories": {
+        "system_messages": 1590.0,
+        "tool_definition": 3638.9,
+        "user_messages": 1555.5,
+        "tool_input": 1122.7,
+        "tool_output": 19436.6,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E4b_scratchpad",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 15,
+      "accuracy": 0.6667,
+      "judge_accuracy": 0.7333,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": 0.8,
+      "mean_f1": 0.7119,
+      "mean_gold_recall": 0.9556,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 223,
+      "mean_api_tokens": 51996.6,
+      "mean_est_tokens": 47274.1,
+      "mean_tool_output_pct": 72.11,
+      "mean_tool_def_pct": 15.92,
+      "mean_out_of_context_tokens": 714.3,
+      "mean_latency_sec": 44.52,
+      "mean_context_categories": {
+        "system_messages": 2158.8,
+        "tool_definition": 6921.5,
+        "user_messages": 1046.9,
+        "tool_input": 2151.1,
+        "tool_output": 34207.5,
+        "scratchpad_context": 74.1,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E5_no_memory",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 5,
+      "accuracy": 0.6,
+      "judge_accuracy": 0.8,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": null,
+      "mean_f1": 0.675,
+      "mean_gold_recall": 1.0,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 47,
+      "mean_api_tokens": 38776.0,
+      "mean_est_tokens": 35318.0,
+      "mean_tool_output_pct": 73.65,
+      "mean_tool_def_pct": 12.91,
+      "mean_out_of_context_tokens": 683.4,
+      "mean_latency_sec": 44.71,
+      "mean_context_categories": {
+        "system_messages": 1620.0,
+        "tool_definition": 3729.8,
+        "user_messages": 1141.8,
+        "tool_input": 1962.2,
+        "tool_output": 26180.8,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E5_read_only",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 5,
+      "accuracy": 0.6,
+      "judge_accuracy": 0.8,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": null,
+      "mean_f1": 0.675,
+      "mean_gold_recall": 1.0,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 55,
+      "mean_api_tokens": 38234.0,
+      "mean_est_tokens": 35007.4,
+      "mean_tool_output_pct": 75.23,
+      "mean_tool_def_pct": 11.89,
+      "mean_out_of_context_tokens": 697.6,
+      "mean_latency_sec": 48.01,
+      "mean_context_categories": {
+        "system_messages": 1864.8,
+        "tool_definition": 3557.2,
+        "user_messages": 1093.2,
+        "tool_input": 1446.2,
+        "tool_output": 26348.4,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E5_read_write",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 5,
+      "accuracy": 0.6,
+      "judge_accuracy": 0.8,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": null,
+      "mean_f1": 0.595,
+      "mean_gold_recall": 0.8,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 17,
+      "mean_api_tokens": 24170.6,
+      "mean_est_tokens": 22080.8,
+      "mean_tool_output_pct": 68.8,
+      "mean_tool_def_pct": 15.03,
+      "mean_out_of_context_tokens": 1344.4,
+      "mean_latency_sec": 46.06,
+      "mean_context_categories": {
+        "system_messages": 1450.4,
+        "tool_definition": 3123.2,
+        "user_messages": 952.8,
+        "tool_input": 871.4,
+        "tool_output": 14338.6,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    },
+    {
+      "experiment_id": "E5_read_write_naive",
+      "model_name": "gemini-3.5-flash-lite",
+      "num_runs": 5,
+      "accuracy": 0.6,
+      "judge_accuracy": 0.8,
+      "mean_faithfulness": 0.8,
+      "group_b_stress_accuracy": null,
+      "mean_f1": 0.7091,
+      "mean_gold_recall": 1.0,
+      "mean_citation_precision": 1.0,
+      "hallucination_rate": 0.0,
+      "wrong_tool_calls": 0,
+      "duplicate_retrievals": 58,
+      "mean_api_tokens": 33692.8,
+      "mean_est_tokens": 30510.0,
+      "mean_tool_output_pct": 71.57,
+      "mean_tool_def_pct": 12.85,
+      "mean_out_of_context_tokens": 1180.0,
+      "mean_latency_sec": 44.97,
+      "mean_context_categories": {
+        "system_messages": 1916.6,
+        "tool_definition": 3847.8,
+        "user_messages": 1158.4,
+        "tool_input": 1545.4,
+        "tool_output": 20861.8,
+        "scratchpad_context": 0.0,
+        "memory_context": 0.0,
+        "agent_response": 0.0
+      }
+    }
+  ],
+  "failure_taxonomy": {
+    "E0_baseline__gemini-3.5-flash-lite": {
+      "correct": 13,
+      "reasoning_or_synthesis_error": 2
+    },
+    "E0_baseline__gemini-3.6-flash": {
+      "correct": 1,
+      "reasoning_or_synthesis_error": 1
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite": {
+      "correct": 13,
+      "reasoning_or_synthesis_error": 2
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite": {
+      "correct": 13,
+      "retrieval_miss": 1,
+      "reasoning_or_synthesis_error": 1
+    },
+    "E3_dense_only__gemini-3.5-flash-lite": {
+      "correct": 7,
+      "reasoning_or_synthesis_error": 3,
+      "premature_stop_or_budget_miss": 2,
+      "context_poisoning": 1,
+      "context_distraction": 1,
+      "context_clash": 1
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite": {
+      "correct": 13,
+      "premature_stop": 1,
+      "context_clash": 1
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite": {
+      "correct": 11,
+      "premature_stop": 2,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop_or_budget_miss": 1
+    },
+    "E4_full__gemini-3.5-flash-lite": {
+      "correct": 11,
+      "compaction_entity_loss": 3,
+      "reasoning_or_synthesis_error": 1
+    },
+    "E4_tuned__gemini-3.5-flash-lite": {
+      "correct": 12,
+      "compaction_entity_loss": 1,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop_or_budget_miss": 1
+    },
+    "E4a_compaction__gemini-3.5-flash-lite": {
+      "correct": 12,
+      "compaction_entity_loss": 2,
+      "premature_stop_or_budget_miss": 1
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite": {
+      "correct": 10,
+      "premature_stop": 4,
+      "context_clash": 1
+    },
+    "E5_no_memory__gemini-3.5-flash-lite": {
+      "correct": 3,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop": 1
+    },
+    "E5_read_only__gemini-3.5-flash-lite": {
+      "correct": 3,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop": 1
+    },
+    "E5_read_write__gemini-3.5-flash-lite": {
+      "correct": 3,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop": 1
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite": {
+      "correct": 3,
+      "reasoning_or_synthesis_error": 1,
+      "premature_stop": 1
+    }
+  },
+  "llm_judge_models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "llm_judge_verdicts": {
+    "E0_baseline__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E0_baseline__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E0_baseline__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__811": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.6-flash__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E0_baseline__gemini-3.6-flash__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__811": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E1_retrieval_decomp__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__254": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__811": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 0.7
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E2_tool_registry__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__983": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__1028": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__811": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__828": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__819": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_dense_only__gemini-3.5-flash-lite__242": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__245": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__811": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_shaping_pruning__gemini-3.5-flash-lite__242": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__228": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__1028": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__811": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E3_sparse_only__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__254": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_full__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_full__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__228": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_full__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__811": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_full__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_full__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_tuned__gemini-3.5-flash-lite__245": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4_tuned__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4_tuned__gemini-3.5-flash-lite__1028": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__245": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__228": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__1028": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__811": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4a_compaction__gemini-3.5-flash-lite__242": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__770": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__254": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__245": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__867": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__844": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__228": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__983": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__1028": {
+      "verdict": "incorrect",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__811": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__985": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__828": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__1002": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__248": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__819": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E4b_scratchpad__gemini-3.5-flash-lite__242": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_no_memory__gemini-3.5-flash-lite__C_pos_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_no_memory__gemini-3.5-flash-lite__C_pos_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_no_memory__gemini-3.5-flash-lite__C_pos_3_session2": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_no_memory__gemini-3.5-flash-lite__C_conflict_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_no_memory__gemini-3.5-flash-lite__C_conflict_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_only__gemini-3.5-flash-lite__C_pos_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_only__gemini-3.5-flash-lite__C_pos_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_only__gemini-3.5-flash-lite__C_pos_3_session2": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_only__gemini-3.5-flash-lite__C_conflict_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_only__gemini-3.5-flash-lite__C_conflict_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write__gemini-3.5-flash-lite__C_pos_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write__gemini-3.5-flash-lite__C_pos_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_write__gemini-3.5-flash-lite__C_pos_3_session2": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_write__gemini-3.5-flash-lite__C_conflict_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write__gemini-3.5-flash-lite__C_conflict_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite__C_pos_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite__C_pos_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite__C_pos_3_session2": {
+      "verdict": "incorrect",
+      "faithfulness_score": 0.0,
+      "judge_model": "gemini-3.1-flash-lite"
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite__C_conflict_1_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    },
+    "E5_read_write_naive__gemini-3.5-flash-lite__C_conflict_2_session2": {
+      "verdict": "correct",
+      "faithfulness_score": 1.0
+    }
+  }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Context Window Viewer — Multi-Hop Case Study qid=770</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 24px auto; max-width: 1120px; padding: 0 16px; color: #1f2937; background: #f8fafc; }
+  h1 { margin-bottom: 4px; }
+  .muted { color: #64748b; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+  .tab-btn { padding: 10px 16px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .tab-panel { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .tab-panel.active { display: block; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card { background: #f1f5f9; border-radius: 8px; padding: 12px; }
+  .card .k { font-size: 12px; color: #475569; }
+  .card .v { font-size: 17px; font-weight: 700; margin-top: 4px; }
+  .footprint { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .badge { padding: 4px 8px; border-radius: 6px; background: #e2e8f0; font-size: 12px; font-family: monospace; }
+  .badge.dup { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+  th { background: #f8fafc; }
+</style>
+</head>
+<body>
+  <h1>Context Window Inspector — Multi-Hop Case Study (qid=770)</h1>
+  <p class="muted">Sanitized per-iteration telemetry comparing Naive Baseline vs. Context Engineering Stack (no plain-text benchmark data exposed).</p>
+  <div class="tabs"><button class="tab-btn active" onclick="showTab(0)">E0 Baseline (Flash-Lite)</button><button class="tab-btn" onclick="showTab(1)">E3 Shaping+Pruning (Flash-Lite)</button><button class="tab-btn" onclick="showTab(2)">E4 Full Stack (Flash-Lite)</button><button class="tab-btn" onclick="showTab(3)">E4 Tuned (Flash-Lite)</button><button class="tab-btn" onclick="showTab(4)">E0 Baseline (gemini-3.6-flash Strong)</button></div>
+  
+            <div class="tab-panel active" id="panel-0">
+              <div class="metrics-grid">
+                <div class="card"><div class="k">Result</div><div class="v">correct (F1=1.00)</div></div>
+                <div class="card"><div class="k">Gold Doc Recall</div><div class="v">1.00</div></div>
+                <div class="card"><div class="k">API Total Tokens</div><div class="v">149,990</div></div>
+                <div class="card"><div class="k">Tool Output Share</div><div class="v">91.3%</div></div>
+                <div class="card"><div class="k">Out-of-Context</div><div class="v">926</div></div>
+                <div class="card"><div class="k">Shaping Chars</div><div class="v">0 → 0</div></div>
+              </div>
+              <h3>Retrieval Footprint (Duplicate Retrievals Highlighted)</h3>
+              <div class="footprint"><span class="badge dup">87553 (x4)</span> <span class="badge dup">6753 (x3)</span> <span class="badge dup">61849 (x2)</span> <span class="badge dup">13137 (x2)</span> <span class="badge dup">93726 (x2)</span></div>
+              <h3>Per-Iteration Context Window Breakdown (previous + delta = current)</h3>
+              <table>
+                <thead><tr><th>Turn</th><th>Action / Tool</th><th>Tool Def</th><th>Tool Output</th><th>Scratchpad</th><th>Context Window (Delta)</th><th>API Tokens</th></tr></thead>
+                <tbody><tr><td>Turn 1</td><td><code>hybrid_search</code></td><td>1,717</td><td>0</td><td>0</td><td><b>1,922</b> (+1,922)</td><td>2,053</td></tr><tr><td>Turn 2</td><td><code>hybrid_search</code></td><td>1,717</td><td>10,502</td><td>0</td><td><b>12,488</b> (+10,566)</td><td>12,790</td></tr><tr><td>Turn 3</td><td><code>hybrid_search</code></td><td>1,717</td><td>18,907</td><td>0</td><td><b>20,975</b> (+8,487)</td><td>21,546</td></tr><tr><td>Turn 4</td><td><code>hybrid_search</code></td><td>1,717</td><td>26,024</td><td>0</td><td><b>28,163</b> (+7,188)</td><td>28,923</td></tr><tr><td>Turn 5</td><td><code>hybrid_search</code></td><td>1,717</td><td>34,429</td><td>0</td><td><b>36,640</b> (+8,477)</td><td>37,593</td></tr><tr><td>Turn 6</td><td><code>final_synthesis</code></td><td>1,717</td><td>42,332</td><td>0</td><td><b>44,630</b> (+7,990)</td><td>46,159</td></tr></tbody>
+              </table>
+              <h3>Cumulative Context Window Categories</h3>
+              <p class="muted">System: 570 | ToolDef: 10,302 | ToolOut: 132,194 | Scratchpad: 0 | OutOfContext: 926</p>
+            </div>
+            
+            <div class="tab-panel" id="panel-1">
+              <div class="metrics-grid">
+                <div class="card"><div class="k">Result</div><div class="v">correct (F1=1.00)</div></div>
+                <div class="card"><div class="k">Gold Doc Recall</div><div class="v">0.75</div></div>
+                <div class="card"><div class="k">API Total Tokens</div><div class="v">22,108</div></div>
+                <div class="card"><div class="k">Tool Output Share</div><div class="v">73.6%</div></div>
+                <div class="card"><div class="k">Out-of-Context</div><div class="v">831</div></div>
+                <div class="card"><div class="k">Shaping Chars</div><div class="v">73,529 → 20,296</div></div>
+              </div>
+              <h3>Retrieval Footprint (Duplicate Retrievals Highlighted)</h3>
+              <div class="footprint"><span class="badge dup">60284 (x2)</span> <span class="badge dup">68484 (x2)</span></div>
+              <h3>Per-Iteration Context Window Breakdown (previous + delta = current)</h3>
+              <table>
+                <thead><tr><th>Turn</th><th>Action / Tool</th><th>Tool Def</th><th>Tool Output</th><th>Scratchpad</th><th>Context Window (Delta)</th><th>API Tokens</th></tr></thead>
+                <tbody><tr><td>Turn 1</td><td><code>discover_tools</code></td><td>283</td><td>0</td><td>0</td><td><b>618</b> (+618)</td><td>706</td></tr><tr><td>Turn 2</td><td><code>hybrid_search</code></td><td>667</td><td>225</td><td>0</td><td><b>1,262</b> (+644)</td><td>1,418</td></tr><tr><td>Turn 3</td><td><code>hybrid_search</code></td><td>667</td><td>3,102</td><td>0</td><td><b>4,212</b> (+2,950)</td><td>4,488</td></tr><tr><td>Turn 4</td><td><code>verify_citation</code></td><td>667</td><td>5,516</td><td>0</td><td><b>6,698</b> (+2,486)</td><td>7,083</td></tr><tr><td>Turn 5</td><td><code>final_synthesis</code></td><td>667</td><td>5,563</td><td>0</td><td><b>6,780</b> (+82)</td><td>7,582</td></tr></tbody>
+              </table>
+              <h3>Cumulative Context Window Categories</h3>
+              <p class="muted">System: 1,125 | ToolDef: 2,951 | ToolOut: 14,406 | Scratchpad: 0 | OutOfContext: 831</p>
+            </div>
+            
+            <div class="tab-panel" id="panel-2">
+              <div class="metrics-grid">
+                <div class="card"><div class="k">Result</div><div class="v">correct (F1=1.00)</div></div>
+                <div class="card"><div class="k">Gold Doc Recall</div><div class="v">1.00</div></div>
+                <div class="card"><div class="k">API Total Tokens</div><div class="v">48,898</div></div>
+                <div class="card"><div class="k">Tool Output Share</div><div class="v">62.8%</div></div>
+                <div class="card"><div class="k">Out-of-Context</div><div class="v">4,585</div></div>
+                <div class="card"><div class="k">Shaping Chars</div><div class="v">160,003 → 46,818</div></div>
+              </div>
+              <h3>Retrieval Footprint (Duplicate Retrievals Highlighted)</h3>
+              <div class="footprint"><span class="badge dup">6753 (x6)</span> <span class="badge dup">87553 (x3)</span> <span class="badge dup">68484 (x3)</span> <span class="badge dup">77481 (x3)</span> <span class="badge dup">60284 (x3)</span> <span class="badge dup">1735 (x2)</span></div>
+              <h3>Per-Iteration Context Window Breakdown (previous + delta = current)</h3>
+              <table>
+                <thead><tr><th>Turn</th><th>Action / Tool</th><th>Tool Def</th><th>Tool Output</th><th>Scratchpad</th><th>Context Window (Delta)</th><th>API Tokens</th></tr></thead>
+                <tbody><tr><td>Turn 1</td><td><code>discover_tools</code></td><td>562</td><td>0</td><td>0</td><td><b>929</b> (+929)</td><td>1,029</td></tr><tr><td>Turn 2</td><td><code>hybrid_search</code></td><td>987</td><td>223</td><td>0</td><td><b>1,621</b> (+692)</td><td>1,794</td></tr><tr><td>Turn 3</td><td><code>hybrid_search</code></td><td>987</td><td>2,978</td><td>0</td><td><b>4,461</b> (+2,840)</td><td>4,829</td></tr><tr><td>Turn 4</td><td><code>search_within_document</code></td><td>987</td><td>4,728</td><td>0</td><td><b>6,296</b> (+1,835)</td><td>6,703</td></tr><tr><td>Turn 5</td><td><code>search_within_document</code></td><td>987</td><td>4,748</td><td>0</td><td><b>6,341</b> (+45)</td><td>6,773</td></tr><tr><td>Turn 6</td><td><code>hybrid_search</code></td><td>987</td><td>2,808</td><td>0</td><td><b>4,431</b> (-1,910)</td><td>4,846</td></tr><tr><td>Turn 7</td><td><code>hybrid_search</code></td><td>987</td><td>3,519</td><td>0</td><td><b>5,232</b> (+801)</td><td>5,797</td></tr><tr><td>Turn 8</td><td><code>hybrid_search</code></td><td>987</td><td>1,547</td><td>55</td><td><b>3,378</b> (-1,854)</td><td>3,706</td></tr><tr><td>Turn 9</td><td><code>search_within_document</code></td><td>987</td><td>2,088</td><td>55</td><td><b>4,000</b> (+622)</td><td>4,399</td></tr><tr><td>Turn 10</td><td><code>final_synthesis</code></td><td>1</td><td>2,729</td><td>55</td><td><b>3,709</b> (-291)</td><td>4,437</td></tr></tbody>
+              </table>
+              <h3>Cumulative Context Window Categories</h3>
+              <p class="muted">System: 2,570 | ToolDef: 8,459 | ToolOut: 25,368 | Scratchpad: 165 | OutOfContext: 4,585</p>
+            </div>
+            
+            <div class="tab-panel" id="panel-3">
+              <div class="metrics-grid">
+                <div class="card"><div class="k">Result</div><div class="v">correct (F1=1.00)</div></div>
+                <div class="card"><div class="k">Gold Doc Recall</div><div class="v">0.75</div></div>
+                <div class="card"><div class="k">API Total Tokens</div><div class="v">33,905</div></div>
+                <div class="card"><div class="k">Tool Output Share</div><div class="v">77.8%</div></div>
+                <div class="card"><div class="k">Out-of-Context</div><div class="v">3,073</div></div>
+                <div class="card"><div class="k">Shaping Chars</div><div class="v">209,346 → 48,647</div></div>
+              </div>
+              <h3>Retrieval Footprint (Duplicate Retrievals Highlighted)</h3>
+              <div class="footprint"><span class="badge dup">87553 (x3)</span> <span class="badge dup">63611 (x2)</span></div>
+              <h3>Per-Iteration Context Window Breakdown (previous + delta = current)</h3>
+              <table>
+                <thead><tr><th>Turn</th><th>Action / Tool</th><th>Tool Def</th><th>Tool Output</th><th>Scratchpad</th><th>Context Window (Delta)</th><th>API Tokens</th></tr></thead>
+                <tbody><tr><td>Turn 1</td><td><code>discover_tools</code></td><td>283</td><td>0</td><td>0</td><td><b>618</b> (+618)</td><td>719</td></tr><tr><td>Turn 2</td><td><code>hybrid_search</code></td><td>601</td><td>181</td><td>0</td><td><b>1,162</b> (+544)</td><td>1,328</td></tr><tr><td>Turn 3</td><td><code>hybrid_search</code></td><td>601</td><td>2,750</td><td>0</td><td><b>3,797</b> (+2,635)</td><td>4,147</td></tr><tr><td>Turn 4</td><td><code>dense_search</code></td><td>601</td><td>5,410</td><td>0</td><td><b>6,536</b> (+2,739)</td><td>7,032</td></tr><tr><td>Turn 5</td><td><code>hybrid_search</code></td><td>601</td><td>7,192</td><td>0</td><td><b>8,352</b> (+1,816)</td><td>9,036</td></tr><tr><td>Turn 6</td><td><code>final_synthesis</code></td><td>601</td><td>6,450</td><td>0</td><td><b>7,785</b> (-567)</td><td>8,570</td></tr></tbody>
+              </table>
+              <h3>Cumulative Context Window Categories</h3>
+              <p class="muted">System: 1,350 | ToolDef: 3,288 | ToolOut: 21,983 | Scratchpad: 0 | OutOfContext: 3,073</p>
+            </div>
+            
+            <div class="tab-panel" id="panel-4">
+              <div class="metrics-grid">
+                <div class="card"><div class="k">Result</div><div class="v">correct (F1=1.00)</div></div>
+                <div class="card"><div class="k">Gold Doc Recall</div><div class="v">1.00</div></div>
+                <div class="card"><div class="k">API Total Tokens</div><div class="v">324,542</div></div>
+                <div class="card"><div class="k">Tool Output Share</div><div class="v">95.9%</div></div>
+                <div class="card"><div class="k">Out-of-Context</div><div class="v">1,137</div></div>
+                <div class="card"><div class="k">Shaping Chars</div><div class="v">0 → 0</div></div>
+              </div>
+              <h3>Retrieval Footprint (Duplicate Retrievals Highlighted)</h3>
+              <div class="footprint"><span class="badge dup">60284 (x5)</span> <span class="badge dup">6753 (x5)</span> <span class="badge dup">44815 (x4)</span> <span class="badge dup">68484 (x3)</span> <span class="badge dup">47197 (x3)</span> <span class="badge dup">7926 (x3)</span> <span class="badge dup">63611 (x2)</span> <span class="badge dup">93726 (x2)</span> <span class="badge dup">15500 (x2)</span> <span class="badge dup">37933 (x2)</span> <span class="badge dup">64171 (x2)</span></div>
+              <h3>Per-Iteration Context Window Breakdown (previous + delta = current)</h3>
+              <table>
+                <thead><tr><th>Turn</th><th>Action / Tool</th><th>Tool Def</th><th>Tool Output</th><th>Scratchpad</th><th>Context Window (Delta)</th><th>API Tokens</th></tr></thead>
+                <tbody><tr><td>Turn 1</td><td><code>hybrid_search</code></td><td>1,717</td><td>0</td><td>0</td><td><b>1,922</b> (+1,922)</td><td>2,225</td></tr><tr><td>Turn 2</td><td><code>hybrid_search</code></td><td>1,717</td><td>16,792</td><td>0</td><td><b>18,802</b> (+16,880)</td><td>19,897</td></tr><tr><td>Turn 3</td><td><code>hybrid_search</code></td><td>1,717</td><td>34,221</td><td>0</td><td><b>36,342</b> (+17,540)</td><td>37,632</td></tr><tr><td>Turn 4</td><td><code>sparse_search</code></td><td>1,717</td><td>60,003</td><td>0</td><td><b>62,187</b> (+25,845)</td><td>63,984</td></tr><tr><td>Turn 5</td><td><code>hybrid_search</code></td><td>1,717</td><td>83,670</td><td>0</td><td><b>85,871</b> (+23,684)</td><td>88,179</td></tr><tr><td>Turn 6</td><td><code>final_synthesis</code></td><td>1,717</td><td>105,273</td><td>0</td><td><b>107,552</b> (+21,681)</td><td>111,488</td></tr></tbody>
+              </table>
+              <h3>Cumulative Context Window Categories</h3>
+              <p class="muted">System: 570 | ToolDef: 10,302 | ToolOut: 299,959 | Scratchpad: 0 | OutOfContext: 1,137</p>
+            </div>
+            
+  <script>
+    function showTab(i) {
+      document.querySelectorAll('.tab-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      document.querySelectorAll('.tab-panel').forEach((p, idx) => p.classList.toggle('active', idx === i));
+    }
+  </script>
+</body>
+</html>

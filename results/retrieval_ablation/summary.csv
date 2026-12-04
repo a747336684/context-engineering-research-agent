@@ -1,0 +1,17 @@
+condition,top_k,num_queries,mean_gold_recall,mean_evidence_recall,any_gold_hit_rate,mean_returned_chars
+dense_only,1,15,0.1556,0.0451,0.2,6754.3
+dense_only,3,15,0.2222,0.0824,0.3333,26338.4
+dense_only,5,15,0.2389,0.1219,0.3333,48183.5
+dense_only,10,15,0.2778,0.2206,0.4,98637.7
+balanced_hybrid_1_1,1,15,0.1167,0.0468,0.2,8622.1
+balanced_hybrid_1_1,3,15,0.2222,0.1242,0.3333,32005.1
+balanced_hybrid_1_1,5,15,0.3944,0.1804,0.5333,55718.9
+balanced_hybrid_1_1,10,15,0.4278,0.2683,0.6,117060.7
+sparse_only,1,15,0.0167,0.0444,0.0667,11539.7
+sparse_only,3,15,0.1,0.0845,0.2,38711.9
+sparse_only,5,15,0.1167,0.1329,0.2,62630.9
+sparse_only,10,15,0.2556,0.2288,0.4,129842.7
+keyword_heavy_1_2,1,15,0.0167,0.0194,0.0667,8279.9
+keyword_heavy_1_2,3,15,0.1889,0.1091,0.2667,34309.7
+keyword_heavy_1_2,5,15,0.2389,0.1448,0.3333,61708.9
+keyword_heavy_1_2,10,15,0.3444,0.25,0.4667,131907.9
