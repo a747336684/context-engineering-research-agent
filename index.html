@@ -4,228 +4,170 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Context Engineering Research Agent — 5 层上下文工程把深度研究 Token 砍掉 81%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="anthropic-theme.css" />
 <style>
-  :root {
-    --bg: #FAF9F6;
-    --surface: #FFFFFF;
-    --surface-alt: #F3F4F6;
-    --ink: #0F172A;
-    --muted: #475569;
-    --line: #E2E8F0;
-    --accent: #0F766E;
-    --accent-soft: #CCFBF1;
-    --green: #15803D;
-    --blue: #2563EB;
-    --red: #DC2626;
-    --amber: #D97706;
-    --slate: #64748B;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.88em;
-    background: var(--surface-alt);
-    color: var(--ink);
-    padding: 1px 6px;
-    border-radius: 5px;
-    border: 1px solid var(--line);
-  }
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  a { color: inherit; text-decoration: none; }
+  .brand { font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; }
+  .nav-links { gap: 22px; }
 
-  /* Header Nav */
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(250, 249, 246, 0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .topbar-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 60px; gap: 16px;
-  }
-  .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
-  .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; color: var(--muted); }
-  .nav-links a:hover { color: var(--ink); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
+  .btn-secondary:hover { background: var(--bg-surface); border-color: var(--text-primary); }
 
-  /* Buttons */
-  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
-    cursor: pointer; border: 1px solid transparent; transition: all 0.16s ease;
-  }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #115E59; transform: translateY(-1px); }
-  .btn-secondary { background: var(--surface); color: var(--ink); border-color: #CBD5E1; }
-  .btn-secondary:hover { border-color: var(--ink); background: #F8FAFC; }
-  .btn-ghost { background: transparent; color: var(--accent); border-color: #99F6E4; }
-  .btn-ghost:hover { background: var(--accent-soft); }
-
-  /* Hero */
-  .hero { padding: 56px 0 36px; }
   .eyebrow {
-    display: inline-block; padding: 5px 12px; border-radius: 999px;
-    background: #E6FFFA; color: var(--accent); border: 1px solid #99F6E4;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+    display: inline-block; padding: 0; background: none; border: none;
+    color: var(--accent-text); font-family: var(--font-mono); font-size: 12px;
+    font-weight: 600; letter-spacing: 0.04em; margin-bottom: 14px;
   }
-  h1 {
-    font-size: clamp(28px, 4.2vw, 44px);
-    line-height: 1.18; letter-spacing: -0.02em;
-    margin: 16px 0 14px; max-width: 860px;
-  }
-  .hero-sub { font-size: 17px; color: var(--muted); max-width: 760px; margin: 0; }
+  .hero-sub { font-size: 16.5px; color: var(--text-secondary); max-width: 780px; margin: 0; line-height: 1.78; }
   .scope-pill {
-    margin-top: 14px; font-size: 13px; color: var(--muted);
-    display: flex; flex-wrap: wrap; gap: 14px;
+    margin-top: 16px; font-size: 13px; color: var(--text-muted);
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
   }
 
-  /* 4 Headline Cards */
+  /* 4-Col Architectural Hairline KPI Ledger */
   .metrics-grid {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px; margin: 28px 0 44px;
+    gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); overflow: hidden; margin: 0 0 64px;
   }
-  @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
   .metric-card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 14px; padding: 20px;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    background: var(--bg-page); padding: 22px 20px; transition: background 0.15s ease;
   }
-  .metric-num { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.1; }
-  .metric-label { font-size: 14px; font-weight: 700; margin-top: 8px; }
-  .metric-desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .metric-card:hover { background: var(--bg-surface); }
+  .metric-num {
+    font-family: var(--font-mono); font-size: 28px; font-weight: 600;
+    letter-spacing: -0.025em; color: var(--text-primary); line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .metrics-grid .metric-card:first-child .metric-num { color: var(--accent-text); }
+  .metric-label { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-top: 10px; }
+  .metric-desc { font-size: 13px; color: var(--text-secondary); margin-top: 6px; line-height: 1.6; }
 
   /* Section Titles */
-  .section { padding: 34px 0; border-top: 1px solid var(--line); }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-  .sec-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-  .sec-sub { font-size: 14px; color: var(--muted); margin: 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 24px; }
+  .sec-title {
+    font-family: var(--font-serif); font-size: clamp(24px, 2.3vw, 30px); font-weight: 600;
+    margin: 0; letter-spacing: -0.015em; line-height: 1.25; color: var(--text-primary);
+  }
+  .sec-sub { font-size: 13.5px; color: var(--text-muted); margin: 0; }
 
   /* SVG Architecture Card */
   .arch-card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 20px; overflow-x: auto;
+    background: var(--bg-white); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 20px; overflow-x: auto;
   }
   .arch-card svg { width: 100%; min-width: 780px; height: auto; display: block; }
 
   /* Interactive 60s Simulator */
   .demo-shell {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 16px; padding: 24px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    background: var(--bg-white); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 22px 24px;
   }
   .demo-controls {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle);
   }
-  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill {
-    padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    background: var(--surface-alt); color: var(--muted); border: 1px solid transparent;
-    cursor: pointer; transition: all 0.14s ease;
+    padding: 7px 12px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 500;
+    background: var(--bg-surface); color: var(--text-secondary); border: 1px solid var(--border-subtle);
+    cursor: pointer; font-family: var(--font-sans); transition: all 0.14s ease;
   }
-  .pill:hover { color: var(--ink); border-color: #CBD5E1; }
-  .pill.active { background: var(--ink); color: #fff; }
+  .pill:hover { color: var(--text-primary); border-color: var(--border-strong); }
+  .pill.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-page); font-weight: 600; }
   .play-btn {
-    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent);
-    background: #F0FDFA; color: var(--accent); font-weight: 700; font-size: 13px; cursor: pointer;
+    padding: 7px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+    background: transparent; color: var(--text-primary); font-family: var(--font-sans);
+    font-weight: 500; font-size: 13px; cursor: pointer; transition: background 0.14s ease, color 0.14s ease;
   }
-  .play-btn:hover { background: var(--accent); color: #fff; }
+  .play-btn:hover { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-page); }
 
   .demo-takeaway {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: #F0FDFA;
-    border: 1px solid #99F6E4;
-    color: #115E59;
-    font-size: 13.5px;
-    font-weight: 600;
+    margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md);
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent);
+    color: var(--text-primary); font-size: 13.5px; font-weight: 500; line-height: 1.6;
   }
-  .demo-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; margin-top: 16px; align-items: start; }
-  @media (max-width: 860px) { .demo-body { grid-template-columns: 1fr; } }
+  .demo-body { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; margin-top: 18px; align-items: start; }
 
   .slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .slider-row input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
   .turn-badge {
-    min-width: 90px; text-align: center; font-weight: 700; font-size: 13px;
-    padding: 4px 10px; border-radius: 6px; background: var(--surface-alt);
+    min-width: 96px; text-align: center; font-family: var(--font-mono); font-weight: 600; font-size: 12.5px;
+    padding: 4px 10px; border-radius: var(--radius-sm); background: var(--bg-surface);
+    border: 1px solid var(--border-subtle); color: var(--text-primary); font-variant-numeric: tabular-nums;
   }
 
-  .bar-stack-box { background: #F8FAFC; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .bar-stack-box { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; }
   .bar-row { margin-bottom: 14px; }
   .bar-row:last-child { margin-bottom: 0; }
-  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-  .bar-track {
-    height: 22px; background: #E2E8F0; border-radius: 6px; overflow: hidden;
-    display: flex;
+  .bar-meta {
+    display: flex; justify-content: space-between; font-size: 13px; font-weight: 500;
+    color: var(--text-primary); margin-bottom: 6px; font-variant-numeric: tabular-nums;
   }
+  .bar-track { height: 20px; background: var(--bg-surface); border-radius: var(--radius-sm); overflow: hidden; display: flex; }
   .seg { height: 100%; transition: width 0.25s ease; }
-  .seg-tout { background: #EF4444; }
-  .seg-tdef { background: #F59E0B; }
-  .seg-sys { background: #3B82F6; }
-  .seg-other { background: #10B981; }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .seg-tout { background: var(--brick); }
+  .seg-tdef { background: var(--accent); }
+  .seg-sys { background: var(--mist); }
+  .seg-other { background: var(--sage); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--text-secondary); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
   .stats-panel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stat-tile { background: #F8FAFC; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .stat-k { font-size: 12px; color: var(--muted); }
-  .stat-v { font-size: 20px; font-weight: 800; margin-top: 2px; }
-  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .stat-tile { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; }
+  .stat-k { font-size: 12px; color: var(--text-muted); }
+  .stat-v {
+    font-family: var(--font-mono); font-size: 21px; font-weight: 600; color: var(--text-primary);
+    margin-top: 4px; font-variant-numeric: tabular-nums;
+  }
+  .stat-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; }
+  .audit-link { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
   /* Charts Strip */
-  .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+  .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .chart-card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 14px; padding: 14px; cursor: zoom-in; transition: transform 0.15s ease;
+    background: var(--bg-white); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 14px; cursor: zoom-in;
+    transition: border-color 0.15s ease;
   }
-  .chart-card:hover { transform: translateY(-2px); border-color: #94A3B8; }
+  .chart-card:hover { border-color: var(--border-strong); }
   .chart-card img { width: 100%; height: auto; border-radius: 8px; display: block; }
-  .chart-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .chart-cap { font-size: 13.5px; color: var(--text-secondary); margin-top: 12px; line-height: 1.65; }
 
   /* Lightbox */
   .modal {
     display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(15, 23, 42, 0.85); align-items: center; justify-content: center; padding: 24px;
+    background: rgba(20, 20, 19, 0.76); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 24px;
   }
   .modal.open { display: flex; }
-  .modal img { max-width: 95vw; max-height: 90vh; border-radius: 10px; background: #fff; padding: 8px; }
-
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 24px; right: 24px; z-index: 120;
-    background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px;
-    font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none;
+  .modal img {
+    max-width: 95vw; max-height: 90vh; border-radius: var(--radius-lg);
+    background: var(--bg-white); border: 1px solid var(--border-subtle); padding: 10px;
   }
-  .toast.show { display: block; }
 
   /* Footer */
   .footer {
-    margin-top: 24px; padding: 36px 0 48px; border-top: 1px solid var(--line);
+    margin-top: 16px; padding: 36px 0 56px; border-top: 1px solid var(--border-subtle);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    text-align: left;
   }
-  .footer-meta { font-size: 13px; color: var(--muted); }
+  .footer-meta { font-size: 13.5px; color: var(--text-muted); line-height: 1.7; }
+
+  @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .demo-body, .charts-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .metrics-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="container topbar-inner">
-    <div class="brand"><span class="brand-dot"></span>Context Engineering Research Agent</div>
+    <div class="brand">Context Engineering Research Agent</div>
     <nav class="nav-links">
       <a href="#arch">5 层架构</a>
       <a href="#demo">60 秒交互 Demo</a>
@@ -287,62 +229,62 @@
       <p class="sec-sub">每次只动一层单因素开关，所有环节均可独立消融与归因</p>
     </div>
     <div class="arch-card">
-      <svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, sans-serif">
+      <svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#84827B"/>
           </marker>
         </defs>
         <!-- Outer Harness Box -->
-        <rect x="10" y="12" width="1020" height="175" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="26" y="34" font-size="12" font-weight="700" fill="#475569">HARNESS 生命周期流水线（会话开始 → 模型调用前剪枝压缩 → LLM 推理循环 → 工具返回后塑形去重 → 会话结束归档）</text>
+        <rect x="10" y="12" width="1020" height="175" rx="12" fill="#FAF9F5" stroke="#CFCBC0" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="26" y="34" font-size="12" font-weight="600" fill="#575652">HARNESS 生命周期流水线（会话开始 → 模型调用前剪枝压缩 → LLM 推理循环 → 工具返回后塑形去重 → 会话结束归档）</text>
 
         <!-- Layer 1 -->
-        <rect x="26" y="52" width="175" height="114" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
-        <text x="38" y="76" font-size="12" font-weight="700" fill="#1D4ED8">Layer 1 · 双路混合检索</text>
-        <text x="38" y="96" font-size="11.5" fill="#1E293B">语义向量 + 关键词 BM25</text>
-        <text x="38" y="114" font-size="11.5" fill="#1E293B">1:1 排名倒数融合 (k=60)</text>
-        <text x="38" y="148" font-size="11" font-weight="700" fill="#1D4ED8">0% 幻觉 vs 纯向量 20%</text>
+        <rect x="26" y="52" width="175" height="114" rx="10" fill="#EDF3F8" stroke="#6A9BCC" stroke-width="1.5"/>
+        <text x="38" y="76" font-size="12" font-weight="600" fill="#446E9B">Layer 1 · 双路混合检索</text>
+        <text x="38" y="96" font-size="11.5" fill="#141413">语义向量 + 关键词 BM25</text>
+        <text x="38" y="114" font-size="11.5" fill="#141413">1:1 排名倒数融合 (k=60)</text>
+        <text x="38" y="148" font-size="11" font-weight="600" fill="#446E9B">0% 幻觉 vs 纯向量 20%</text>
 
-        <line x1="201" y1="109" x2="225" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="201" y1="109" x2="225" y2="109" stroke="#84827B" stroke-width="1.6" marker-end="url(#arrow)"/>
 
         <!-- Layer 2 -->
-        <rect x="228" y="52" width="175" height="114" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
-        <text x="240" y="76" font-size="12" font-weight="700" fill="#B45309">Layer 2 · 工具按需注册</text>
-        <text x="240" y="96" font-size="11.5" fill="#1E293B">20 工具目录向量检索</text>
-        <text x="240" y="114" font-size="11.5" fill="#1E293B">按子任务绑入 Top-4</text>
-        <text x="240" y="148" font-size="11" font-weight="700" fill="#B45309">Schema 占比 7.2% → 2.8%</text>
+        <rect x="228" y="52" width="175" height="114" rx="10" fill="#F2F0E8" stroke="#CFCBC0" stroke-width="1.5"/>
+        <text x="240" y="76" font-size="12" font-weight="600" fill="#141413">Layer 2 · 工具按需注册</text>
+        <text x="240" y="96" font-size="11.5" fill="#575652">20 工具目录向量检索</text>
+        <text x="240" y="114" font-size="11.5" fill="#575652">按子任务绑入 Top-4</text>
+        <text x="240" y="148" font-size="11" font-weight="600" fill="#575652">Schema 占比 7.2% → 2.8%</text>
 
-        <line x1="403" y1="109" x2="427" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="403" y1="109" x2="427" y2="109" stroke="#84827B" stroke-width="1.6" marker-end="url(#arrow)"/>
 
         <!-- Layer 3 -->
-        <rect x="430" y="52" width="185" height="114" rx="10" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/>
-        <text x="442" y="76" font-size="12" font-weight="700" fill="#0F766E">Layer 3 · 塑形与剪枝</text>
-        <text x="442" y="96" font-size="11.5" fill="#1E293B">高信号片段聚焦 (2400 字)</text>
-        <text x="442" y="114" font-size="11.5" fill="#1E293B">文档去重 + 超 4 轮折叠</text>
-        <text x="442" y="148" font-size="11" font-weight="700" fill="#0F766E">单题均耗直降 -81.1%</text>
+        <rect x="430" y="52" width="185" height="114" rx="10" fill="#FBF1ED" stroke="#D97757" stroke-width="1.6"/>
+        <text x="442" y="76" font-size="12" font-weight="600" fill="#B85A3A">Layer 3 · 塑形与剪枝</text>
+        <text x="442" y="96" font-size="11.5" fill="#141413">高信号片段聚焦 (2400 字)</text>
+        <text x="442" y="114" font-size="11.5" fill="#141413">文档去重 + 超 4 轮折叠</text>
+        <text x="442" y="148" font-size="11" font-weight="600" fill="#B85A3A">单题均耗直降 -81.1%</text>
 
-        <line x1="615" y1="109" x2="639" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="615" y1="109" x2="639" y2="109" stroke="#84827B" stroke-width="1.6" marker-end="url(#arrow)"/>
 
         <!-- Layer 4 -->
-        <rect x="642" y="52" width="185" height="114" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
-        <text x="654" y="76" font-size="12" font-weight="700" fill="#15803D">Layer 4 · 防护压缩归档</text>
-        <text x="654" y="96" font-size="11.5" fill="#1E293B">剥离透传噪声 + 边界保 4</text>
-        <text x="654" y="114" font-size="11.5" fill="#1E293B">移出原文自动存外置指针</text>
-        <text x="654" y="148" font-size="11" font-weight="700" fill="#15803D">冲突噪声压力集 100% (5/5)</text>
+        <rect x="642" y="52" width="185" height="114" rx="10" fill="#EEF2E8" stroke="#788C5D" stroke-width="1.6"/>
+        <text x="654" y="76" font-size="12" font-weight="600" fill="#52633D">Layer 4 · 防护压缩归档</text>
+        <text x="654" y="96" font-size="11.5" fill="#141413">剥离透传噪声 + 边界保 4</text>
+        <text x="654" y="114" font-size="11.5" fill="#141413">移出原文自动存外置指针</text>
+        <text x="654" y="148" font-size="11" font-weight="600" fill="#52633D">冲突噪声压力集 100% (5/5)</text>
 
-        <line x1="827" y1="109" x2="851" y2="109" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+        <line x1="827" y1="109" x2="851" y2="109" stroke="#84827B" stroke-width="1.6" marker-end="url(#arrow)"/>
 
         <!-- Layer 5 -->
-        <rect x="854" y="52" width="160" height="114" rx="10" fill="#FAF5FF" stroke="#7E22CE" stroke-width="1.5"/>
-        <text x="866" y="76" font-size="12" font-weight="700" fill="#6B21A8">Layer 5 · 跨会话记忆</text>
-        <text x="866" y="96" font-size="11.5" fill="#1E293B">4 维重排读取旧经验</text>
-        <text x="866" y="114" font-size="11.5" fill="#1E293B">写入前新旧冲突覆写裁决</text>
-        <text x="866" y="148" font-size="11" font-weight="700" fill="#6B21A8">二轮省 37.7% / 淘汰旧规</text>
+        <rect x="854" y="52" width="160" height="114" rx="10" fill="#F2F0E8" stroke="#CFCBC0" stroke-width="1.5"/>
+        <text x="866" y="76" font-size="12" font-weight="600" fill="#B85A3A">Layer 5 · 跨会话记忆</text>
+        <text x="866" y="96" font-size="11.5" fill="#141413">4 维重排读取旧经验</text>
+        <text x="866" y="114" font-size="11.5" fill="#141413">写入前新旧冲突覆写裁决</text>
+        <text x="866" y="148" font-size="11" font-weight="600" fill="#575652">二轮省 37.7% / 淘汰旧规</text>
 
         <!-- Bottom Telemetry Bar -->
-        <rect x="10" y="198" width="1020" height="42" rx="10" fill="#0F172A"/>
-        <text x="30" y="224" font-size="12.5" font-weight="600" fill="#F8FAFC">
+        <rect x="10" y="198" width="1020" height="42" rx="10" fill="#141413"/>
+        <text x="30" y="224" font-size="12.5" font-weight="500" fill="#FAF9F5">
           全链路可观测与验真：TokensTracker (6+2 类明细 + API 账本)  ·  三维评测 (规则匹配 + 独立裁判 gemini-3.1-flash-lite + 16 项零 API 单测)
         </text>
       </svg>
@@ -393,10 +335,10 @@
               </div>
             </div>
             <div class="legend">
-              <span><i class="dot" style="background:#EF4444"></i>Tool Output（旧文档重发元凶）</span>
-              <span><i class="dot" style="background:#F59E0B"></i>Tool Definitions</span>
-              <span><i class="dot" style="background:#3B82F6"></i>System + User</span>
-              <span><i class="dot" style="background:#10B981"></i>Tool Input + Other</span>
+              <span><i class="dot" style="background:#B84A39"></i>Tool Output（旧文档重发元凶）</span>
+              <span><i class="dot" style="background:#D97757"></i>Tool Definitions</span>
+              <span><i class="dot" style="background:#6A9BCC"></i>System + User</span>
+              <span><i class="dot" style="background:#788C5D"></i>Tool Input + Other</span>
             </div>
           </div>
         </div>
@@ -419,7 +361,7 @@
           <div class="stat-tile">
             <div class="stat-k">重复检索 / 端到端耗时</div>
             <div class="stat-v" id="statDups">0 / 0s</div>
-            <div class="stat-sub"><a href="results/context_viewer_qid770.html" style="color:var(--accent); font-weight:700;">打开完整 HTML 审计器 →</a></div>
+            <div class="stat-sub"><a class="audit-link" href="results/context_viewer_qid770.html">打开完整 HTML 审计器 →</a></div>
           </div>
         </div>
       </div>
@@ -611,6 +553,10 @@ function openLightbox(src) {
   document.getElementById("lightboxImg").src = src;
   document.getElementById("lightbox").classList.add("open");
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+});
 
 renderPills();
 selectRun(3);
