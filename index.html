@@ -1467,8 +1467,8 @@ hr.divider {
       <a href="#arch">5 层架构</a>
       <a href="#demo">60 秒交互 Demo</a>
       <a href="#charts">实验图谱</a>
-      <a href="#" data-link="notion">Notion 深度复盘 ↗</a>
-      <a href="#" data-link="github">GitHub 源码 ↗</a>
+      <a href="https://app.notion.com/p/Context-Engineering-Research-Agent-5-Token-81-42c6cc5288fa80358764c33b8a6f676d" target="_blank" rel="noopener noreferrer" data-link="notion">Notion 深度复盘 ↗</a>
+      <a href="https://github.com/a747336684/context-engineering-research-agent" target="_blank" rel="noopener noreferrer" data-link="github">GitHub 源码 ↗</a>
     </nav>
   </div>
 </header>
@@ -1487,8 +1487,8 @@ hr.divider {
       <span>🛡️ 全程遵守 Canary 防泄露规范</span>
     </div>
     <div class="btn-row">
-      <a href="#" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘（3–5 分钟）↗</a>
-      <a href="#" class="btn btn-secondary" data-link="github">查看 GitHub 源码与原始数据 ↗</a>
+      <a href="https://app.notion.com/p/Context-Engineering-Research-Agent-5-Token-81-42c6cc5288fa80358764c33b8a6f676d" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘（3–5 分钟）↗</a>
+      <a href="https://github.com/a747336684/context-engineering-research-agent" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-link="github">查看 GitHub 源码与原始数据 ↗</a>
       <a href="#demo" class="btn btn-ghost">体验下方 60 秒交互 Demo ↓</a>
     </div>
   </section>
@@ -1688,8 +1688,8 @@ hr.divider {
       本地零 API 复现全部 16 项单测与 8 张图表 · 严守 Canary 防明文泄露规范
     </div>
     <div class="btn-row" style="margin-top:0">
-      <a href="#" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘 ↗</a>
-      <a href="#" class="btn btn-secondary" data-link="github">GitHub 源码与数据 ↗</a>
+      <a href="https://app.notion.com/p/Context-Engineering-Research-Agent-5-Token-81-42c6cc5288fa80358764c33b8a6f676d" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-link="notion">阅读 Notion 深度复盘 ↗</a>
+      <a href="https://github.com/a747336684/context-engineering-research-agent" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-link="github">GitHub 源码与数据 ↗</a>
       <a href="results/context_viewer_qid770.html" class="btn btn-ghost">完整轨迹审计器 →</a>
     </div>
   </footer>
@@ -1734,7 +1734,7 @@ document.querySelectorAll("[data-link]").forEach(el => {
   if (url && !url.startsWith("YOUR_")) {
     el.href = url;
     el.target = "_blank";
-    el.rel = "noopener";
+    el.rel = "noopener noreferrer";
   } else {
     el.addEventListener("click", (e) => {
       e.preventDefault();
